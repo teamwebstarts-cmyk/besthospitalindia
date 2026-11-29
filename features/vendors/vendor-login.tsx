@@ -58,7 +58,7 @@ export function VendorLogin() {
             id="vendor-login-email"
             type="email"
             autoComplete="username"
-            placeholder="city@besthospitalindian.com"
+            placeholder="name@besthospitalsindia.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
