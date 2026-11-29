@@ -99,7 +99,7 @@ Remove the current “mail not connected, you can still choose” bypass.
 
 ---
 
-**Ask before coding:** confirm Resend + domain `besthospitalsindia.com` is OK, or say if you already have SMTP for `info@besthospitalsindia.com` (host/port) and we use that instead of Resend.
+**Configuration action:** verify `besthospitalsindia.com` in Resend (or the selected SMTP provider), then set the production credentials and `MAIL_FROM` in the deployment environment.
 
 ---
 
