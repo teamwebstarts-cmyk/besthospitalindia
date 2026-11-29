@@ -1,10 +1,10 @@
 # Email + OTP plan (next work)
 
-Planning only. Do not start coding until this is agreed.
+This document records the existing email + OTP implementation. Official email identity confirmed on 29 November 2026: info@besthospitalsindia.com.
 
 ## Goal
 
-1. Real email from `info@wispr.hospital` reaches the patient’s (and provider’s) inbox.
+1. Real email from `info@besthospitalsindia.com` reaches the patient’s (and provider’s) inbox.
 2. Email OTP is **required** — no track / detail until the code matches.
 3. Keep current routing: query → admin + Delhi/Indore desk only. WhatsApp stays `8302610058`.
 
@@ -12,8 +12,8 @@ Planning only. Do not start coding until this is agreed.
 
 | Option | When it fits | Verdict for us |
 | --- | --- | --- |
-| **Resend** (API or Resend SMTP) | App on your own VPS/server; domain `wispr.hospital` you control | **Use this.** Best deliverability for OTP, simple keys, SPF/DKIM via their DNS. |
-| Generic SMTP (cPanel / Zoho / Google Workspace / Mailcow) | You already have working mailbox `info@wispr.hospital` | Second choice. Same app code path (`SMTP_*` env), different host. |
+| **Resend** (API or Resend SMTP) | App on your own VPS/server; domain `besthospitalsindia.com` you control | **Use this.** Best deliverability for OTP, simple keys, SPF/DKIM via their DNS. |
+| Generic SMTP (cPanel / Zoho / Google Workspace / Mailcow) | You already have working mailbox `info@besthospitalsindia.com` | Second choice. Same app code path (`SMTP_*` env), different host. |
 | Full self-hosted Postfix only for OTP | You want zero third party | Avoid for OTP. Deliverability is hard; codes land in spam. |
 
 **Decision for this project:** ship **Resend** first (SMTP mode is enough: `smtp.resend.com` + API key as password). Your **app** still runs on your own server. Mail leaves through Resend so OTP actually arrives.
@@ -22,11 +22,11 @@ If later you already have a reliable mailbox on your server, flip env to that SM
 
 ## What you must prepare (before / while coding)
 
-1. Domain `wispr.hospital` (or confirm ownership).
+1. Domain `besthospitalsindia.com` (or confirm ownership).
 2. Resend account → add domain → add DNS records (SPF, DKIM, optionally DMARC).
 3. Create API key.
 4. On the app server, set env (example names — final names in implementation):
-   - `MAIL_FROM=info@wispr.hospital`
+   - `MAIL_FROM=info@besthospitalsindia.com`
    - `SMTP_HOST=smtp.resend.com`
    - `SMTP_PORT=465` (or `587`)
    - `SMTP_USER=resend`
@@ -38,7 +38,7 @@ If later you already have a reliable mailbox on your server, flip env to that SM
 ### A. Mail sender (one module)
 
 - Replace “store only” with: generate code → save outbox row → **send** email via SMTP.
-- From: `info@wispr.hospital`.
+- From: `info@besthospitalsindia.com`.
 - Patient step-1 email: unique id + 6-digit code + “return to site and enter the code”.
 - After track chosen: short confirmation email (id + which of the three).
 - Provider signup: same path, official email only (Gmail still rejected).
@@ -80,7 +80,7 @@ Remove the current “mail not connected, you can still choose” bypass.
 
 ## Acceptance checks (when we implement)
 
-1. Submit form → inbox gets mail from `info@wispr.hospital` with id + code.
+1. Submit form → inbox gets mail from `info@besthospitalsindia.com` with id + code.
 2. Without correct OTP → three tracks not available.
 3. With correct OTP → tracks + detail work; lead still `vendor-delhi` or `vendor-indore`.
 4. Confirmation mail after choosing a track.
@@ -99,7 +99,7 @@ Remove the current “mail not connected, you can still choose” bypass.
 
 ---
 
-**Ask before coding:** confirm Resend + domain `wispr.hospital` is OK, or say if you already have SMTP for `info@wispr.hospital` (host/port) and we use that instead of Resend.
+**Ask before coding:** confirm Resend + domain `besthospitalsindia.com` is OK, or say if you already have SMTP for `info@besthospitalsindia.com` (host/port) and we use that instead of Resend.
 
 ---
 
@@ -114,7 +114,7 @@ Done:
 6. Verified: `npm run typecheck` and `npm run build` pass. E2E API test: create → verify → track works; without verification track/detail return 403.
 
 Remaining (needs your action, cannot be done in code):
-- Add `RESEND_API_KEY` (or SMTP creds) to your server `.env` and verify `wispr.hospital` DNS in Resend for `info@wispr.hospital`.
+- Add `RESEND_API_KEY` (or SMTP creds) to your server `.env` and verify `besthospitalsindia.com` DNS in Resend for `info@besthospitalsindia.com`.
 - One real inbox test after credentials are live.
 - Optional cleanup: unused appointment forms + rotate demo passwords.
 
@@ -161,7 +161,7 @@ Maine apna kiya hua kaam dobara padha — sirf apne notes se nahi, actual code, 
 
 **Email + OTP (aaj ka kaam)**
 - [x] `nodemailer` dependency; `lib/mail/sender.ts` — Resend HTTP primary, SMTP fallback, outbox fallback.
-- [x] Sender `info@wispr.hospital`; OTP + confirmation dono real send ke saath; outbox verification source of truth.
+- [x] Sender `info@besthospitalsindia.com`; OTP + confirmation dono real send ke saath; outbox verification source of truth.
 - [x] Patient form: OTP ke bina track buttons, detail form, WhatsApp CTA **hidden**; "you can still choose" bypass **removed**.
 - [x] Server API: track/detail ke liye OTP ke bina **403** (direct API bypass block).
 - [x] Provider status: OTP ke bina name/city edit hidden; API **403**.
@@ -193,8 +193,8 @@ Build me `themeColor` → `viewport` export wale warnings aate hain (purane code
 
 ## 5. Aapko kya KARNA hai (meri taraf se baaki)
 
-1. **Resend account + domain DNS:** `wispr.hospital` verify karein (SPF/DKIM/DMARC), API key banayein.
-2. **`.env` set karein** (server par): `RESEND_API_KEY=...` aur `MAIL_FROM="Best Hospital India <info@wispr.hospital>"`. (SMTP chaho to `SMTP_*` — dono support hain.)
+1. **Resend account + domain DNS:** `besthospitalsindia.com` verify karein (SPF/DKIM/DMARC), API key banayein.
+2. **`.env` set karein** (server par): `RESEND_API_KEY=...` aur `MAIL_FROM="Best Hospital India <info@besthospitalsindia.com>"`. (SMTP chaho to `SMTP_*` — dono support hain.)
 3. **Ek real inbox test:** form submit karein → mail aaye → OTP verify → track → confirmation mail. Ye confirmation ke baad hi "real email delivery" 8/10 se 10/10 hogi.
 4. **Production se pehle:** demo passwords rotate karein (G3); persistent storage ka faisla karein (G4).
 5. **Agar chahein (optional, meri taraf next step):** G1 OTP expiry + resend button — bata dijiye to main implement kar dunga.
