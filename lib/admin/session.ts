@@ -16,7 +16,7 @@ interface AdminAccount {
 
 function defaultAccount(): AdminAccount {
   return {
-    email: (process.env.ADMIN_EMAIL ?? "admin@besthospitalindian.com").trim().toLowerCase(),
+    email: (process.env.ADMIN_EMAIL ?? "info@besthospitalsindia.com").trim().toLowerCase(),
     password: process.env.ADMIN_PASSWORD ?? "admin-demo",
   }
 }

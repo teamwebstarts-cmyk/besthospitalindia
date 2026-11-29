@@ -9,12 +9,12 @@ export function whatsappHref(text?: string): string {
 
 /** Public-facing contact details for site chrome and contact pages. */
 export const SITE_CONTACT = {
-  mainEmail: "info@besthospitalindian.com",
-  mainEmailHref: "mailto:info@besthospitalindian.com",
-  supportEmail: "support@besthospitalindia.com",
-  supportEmailHref: "mailto:support@besthospitalindia.com",
-  partnershipsEmail: "partnerships@besthospitalindia.com",
-  partnershipsEmailHref: "mailto:partnerships@besthospitalindia.com",
+  mainEmail: "info@besthospitalsindia.com",
+  mainEmailHref: "mailto:info@besthospitalsindia.com",
+  supportEmail: "info@besthospitalsindia.com",
+  supportEmailHref: "mailto:info@besthospitalsindia.com",
+  partnershipsEmail: "info@besthospitalsindia.com",
+  partnershipsEmailHref: "mailto:info@besthospitalsindia.com",
   phoneDisplay: "+91 83026 10058",
   phoneHref: "tel:+918302610058",
   whatsappDisplay: "+91 83026 10058",

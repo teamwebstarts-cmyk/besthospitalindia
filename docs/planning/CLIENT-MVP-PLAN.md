@@ -47,7 +47,7 @@ On submit:
 2. Send that id to the email address.
 3. Open a preview screen. Do not hide the next step inside the email only. The client first agreed to a link in the email, then corrected it: the next screen itself must show the id, the OTP box, and the three choices.
 
-From address they want: `info@wispr.hospital` (replace any hello@ address). Street address and phone for the footer can wait; they will send those later.
+From address they want: `info@besthospitalsindia.com` (replace any hello@ address). Street address and phone for the footer can wait; they will send those later.
 
 ### Step 2 — preview screen
 
@@ -208,7 +208,7 @@ The catalogue the website already renders can stay. It becomes rows with `approv
 
 1. Patient submits step 1.
 2. Server stores the lead and a one-time code.
-3. Mail provider sends the code from `info@wispr.hospital`.
+3. Mail provider sends the code from `info@besthospitalsindia.com`.
 4. Preview page asks for that code.
 5. Wrong code: stay on the preview, do not open the detail form.
 6. Right code: mark the email verified, then show the three tracks and the detail form.

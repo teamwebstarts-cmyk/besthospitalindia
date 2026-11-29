@@ -15,6 +15,7 @@ import type { MethodologyCriteriaRow } from "@/features/content/methodology-crit
 import type { AnchorNavItem } from "@/features/content/anchor-nav"
 import type { Testimonial } from "@/types"
 import { ROUTES } from "@/constants/routes"
+import { SITE_CONTACT } from "@/constants/site-contact"
 
 /* -------------------------------------------------------------------------
  * Home hero + search
@@ -641,15 +642,15 @@ export const contactContent = {
       id: "channel-support",
       title: "Patients",
       body: "Help with search, enquiries or appointments.",
-      label: "support@besthospitalindia.com",
-      href: "mailto:support@besthospitalindia.com",
+      label: SITE_CONTACT.supportEmail,
+      href: SITE_CONTACT.supportEmailHref,
     },
     {
       id: "channel-partnership",
       title: "Partners",
       body: "Hospitals and doctors interested in listing.",
-      label: "partnerships@besthospitalindia.com",
-      href: "mailto:partnerships@besthospitalindia.com",
+      label: SITE_CONTACT.partnershipsEmail,
+      href: SITE_CONTACT.partnershipsEmailHref,
     },
     {
       id: "channel-consultation",

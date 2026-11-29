@@ -11,7 +11,7 @@ import { env } from "node:process"
  * Resend SMTP (smtp.resend.com) also works via option 2 if you prefer SMTP.
  */
 
-const MAIL_FROM = env.MAIL_FROM || "Best Hospital India <info@wispr.hospital>"
+const MAIL_FROM = env.MAIL_FROM || "Best Hospital India <info@besthospitalsindia.com>"
 const RESEND_API = "https://api.resend.com/emails"
 const SMTP_PORT = Number(env.SMTP_PORT || 587)
 
